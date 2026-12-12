@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict bounds omit both endpoints, in agreement with the first sentence of Example Seven.",
+      "clause": "real-base",
+      "conclusion": "The determinant assertion must hold at each permitted base, for each positive order and each permitted pair of lists.",
+      "definitions": "The kernel at a fixed base evaluates the q gamma function at the sum of its two arguments.",
+      "dependencies": "The base restrictions make both one minus q and the powers of q used by the product definition positive.",
+      "hypotheses": "Two strict inequalities restrict the real base to the open interval between zero and one.",
+      "nonvacuity": "One half lies strictly within the base interval, and the same interval supports every positive order.",
+      "quantifiers": "The outer binder ranges over every real q before the determinant order or either sampling list is chosen.",
+      "scope_and_credit": "Karp, Vishnyakova and Zhang state the continuous kernel conjecture in Section Three, Example Seven, of the second arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At finite index zero the empty product has value one. The infinite product in Lean starts with the factor of index zero.",
+      "clause": "q-gamma-definition",
+      "conclusion": "The local Lean function supplies precisely the paper’s q gamma value at every argument reached by the statement.",
+      "definitions": "The finite product starts at index zero. Its limit is the natural-indexed infinite product. The two real powers and the numerator and denominator agree with the displayed q gamma formula.",
+      "dependencies": "The geometric bound on the deviations of the positive factors from one gives convergent positive products at the two parameters used in the quotient.",
+      "hypotheses": "Each sampled sum is positive, so q raised to that sum lies strictly between zero and one. The numerator product uses the permitted base as its parameter.",
+      "nonvacuity": "For a positive argument equal to one, the two products in the quotient coincide and the prefactor has exponent zero, so the value is one.",
+      "quantifiers": "The local product and q gamma definitions use the same fixed real base. Each matrix entry supplies the sum of two sampled arguments.",
+      "scope_and_credit": "Example Seven gives the product definition and cites Kac and Cheung and the paper’s reference Sixteen for that definition. The possible proof route is mentioned separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one remains included and has vacuous ordering comparisons. Order zero and repeated nodes within one list are excluded.",
+      "clause": "order-and-sampling",
+      "conclusion": "These conditions yield exactly the ordered row and column samples on the positive real half-axis required for the determinant.",
+      "definitions": "The ordered type Fin m represents each list with indices starting at zero. StrictMono imposes the usual strict order on the sampled values.",
+      "dependencies": "Definition Two dot One gives the ordered samples. The continuous gamma examples supply the positive real domain and the Lean hypotheses give positive entry arguments.",
+      "hypotheses": "Both families satisfy pointwise strict positivity and each family satisfies its own strict monotonicity condition.",
+      "nonvacuity": "At every positive order each list can be chosen as the consecutive positive integers through that order, viewed as real numbers.",
+      "quantifiers": "After the base is fixed, the target ranges over every positive natural order and over two independently chosen real families indexed by that order.",
+      "scope_and_credit": "The sampling conditions instantiate the all-order strict total positivity in Example Seven using Definition Two dot One of the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the determinant reduces to the single kernel entry. All larger finite orders are included with the same strict inequality.",
+      "clause": "positive-determinant",
+      "conclusion": "The conclusion places zero strictly below the matrix determinant, as required by strict total positivity with every signature sign positive.",
+      "definitions": "The square matrix has rows indexed by x and columns indexed by y, with each entry equal to q gamma at the corresponding sum.",
+      "dependencies": "Matrix.of forms the square matrix from the given entries and Matrix.det gives its ordinary real determinant in Mathlib.",
+      "hypotheses": "Each pair of points lies in the positive real domain, and both index lists are ordered increasingly as required by the definition.",
+      "nonvacuity": "The choice of base one half and the two singleton lists containing one half gives a valid first-order test at q gamma of one.",
+      "quantifiers": "The strict determinant inequality applies for every permitted real base, every positive order and every pair of admissible sampling lists.",
+      "scope_and_credit": "The determinant direction comes from the authors’ Example Seven and Definition Two dot One. Appendix A records a separate three-order result on a mixed domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "34468c845b2643055b26946807cfdaf34efe9108931ad3061dc345e95d7518a4",
+  "repository": "lean4human/L4H-20261212-023532-88B9-StrictTotalPositivityOfTheQGammaKernel",
+  "reviewer_operation": "site-review-Gce4vToHbSLvreVYJ590LZpWEtB5xKKhn7S5-oLDQRk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The product and conjecture in Section Three, Example Seven, and the determinant criterion in Definition Two dot One account for the whole frozen question. The clauses cover the real base range, the finite-product convention and infinite-product definition, arbitrary positive orders, two ordered positive real lists and the strict determinant direction. Appendix A gives a distinct mixed-domain statement of order three.",
+  "source_digest": "c149b3cdda9278c925cc5b8f592c6560b0d0891369252280d8637a2227e80486",
+  "target_id": "proposition"
+}
