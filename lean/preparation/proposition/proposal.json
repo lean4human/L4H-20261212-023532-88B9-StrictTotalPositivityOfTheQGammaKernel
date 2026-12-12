@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $q$ with $0<q<1$, is the kernel $K_q(x,y)=\\Gamma_q(x+y)$ on $(0,\\infty)\\times(0,\\infty)$ strictly totally positive of every order?",
+      "id": "real-base",
+      "lean_fragment": "∀ (q : ℝ), 0 < q → q < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $0<q<1$ and $z>0$, use the product definition of the q-gamma function. For each finite index $n\\ge 0$, take the empty product at $n=0$ to be one.\n\n$$\n(a;q)_n=\\prod_{k=0}^{n-1}(1-aq^k),\\qquad\n(a;q)_\\infty=\\prod_{k=0}^{\\infty}(1-aq^k),\\qquad\n\\Gamma_q(z)=(1-q)^{1-z}\\frac{(q;q)_\\infty}{(q^z;q)_\\infty}.\n$$",
+      "id": "q-gamma-definition",
+      "lean_fragment": "    let qPochhammerInfinity (a : ℝ) : ℝ :=\n      tprod (fun k : ℕ => 1 - a * q ^ k)\n    let qGamma (z : ℝ) : ℝ :=\n      Real.rpow (1 - q) (1 - z) *\n        (qPochhammerInfinity q / qPochhammerInfinity (Real.rpow q z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, for every integer $m\\ge 1$ and every two strictly increasing lists of positive real numbers $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$, does",
+      "id": "order-and-sampling",
+      "lean_fragment": "    ∀ (m : ℕ), 0 < m →\n      ∀ (x y : Fin m → ℝ),\n        (∀ i, 0 < x i) → (∀ j, 0 < y j) →\n        StrictMono x → StrictMono y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\det\\bigl[\\Gamma_q(x_i+y_j)\\bigr]_{i,j=1}^m>0\n$$",
+      "id": "positive-determinant",
+      "lean_fragment": "0 < Matrix.det (Matrix.of (fun i j => qGamma (x i + y j)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-964a62f4a2b91c347c33cf3b0fa2a3e70bc258b8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement uses the product definition of the q gamma function and quantifies over every real base between zero and one, every positive order and both strictly increasing lists of positive real points.",
+      "credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang posed the conjecture in the second arXiv version of their paper. They cited a representation from Quantum Calculus by Victor Kac and Pokman Cheung as a possible proof route.",
+      "motivation": "The paper uses signs of ordered kernel determinants to study how ratios preserve unimodality. Example Seven asks whether the continuous q gamma kernel has strictly positive determinants at every order.",
+      "statement": "For every real $q$ with $0<q<1$, is the kernel $K_q(x,y)=\\Gamma_q(x+y)$ on $(0,\\infty)\\times(0,\\infty)$ strictly totally positive of every order?\n\nIn other words, for every integer $m\\ge 1$ and every two strictly increasing lists of positive real numbers $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$, does\n$$\n\\det\\bigl[\\Gamma_q(x_i+y_j)\\bigr]_{i,j=1}^m>0\n$$\nhold?",
+      "title": "Strict Total Positivity of the q-Gamma Hankel Kernel"
+    },
+    "zh": {
+      "contribution": "Lean 命题采用 q 伽马函数的乘积定义，涵盖零与一之间的每个实底数、每个正整数阶，以及任意两列严格递增的正实点。",
+      "credit": "Dmitrii Karp、Anna Vishnyakova 和 Yi Zhang 在论文的 arXiv 第二版第七例提出该猜想。他们指出 Victor Kac 和 Pokman Cheung 所著《量子微积分》中的一种表示可能用于证明。",
+      "motivation": "论文用按序取样所得的核行列式符号研究比值的单峰性保持。第七例提出，连续 q 伽马核在任意正整数阶上的这些行列式是否都严格为正。",
+      "statement": "对每个满足 $0<q<1$ 的实数 $q$，定义在 $(0,\\infty)\\times(0,\\infty)$ 上的核 $K_q(x,y)=\\Gamma_q(x+y)$ 是否对任意阶都严格全正？\n\n也就是说，对每个整数 $m\\ge 1$ 以及任意两列严格递增的正实数 $0<x_1<\\cdots<x_m$ 和 $0<y_1<\\cdots<y_m$，是否都有\n$$\n\\det\\bigl[\\Gamma_q(x_i+y_j)\\bigr]_{i,j=1}^m>0\n$$\n？",
+      "title": "q 伽马汉克尔核的严格全正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023532-88B9-StrictTotalPositivityOfTheQGammaKernel",
+  "review_scope": {
+    "boundary_cases": "The base endpoints, zero-valued nodes and repeated nodes within either list are excluded by strict inequalities. Order one is included, and the finite product of length zero is the empty product.",
+    "correspondence": {
+      "conclusion": "Every square sample matrix with q gamma evaluated at the sum of its row and column arguments has strictly positive determinant.",
+      "correspondence": "The Lean finite-indexed lists express the two ordered samples, and the determinant inequality is exactly the positive-sign strict case of the paper’s definition.",
+      "definitions": "The local infinite product is the limit of the finite q Pochhammer products. The real powers of one minus q and of q give the prefactor and denominator parameter of the q gamma function.",
+      "hypotheses": "The real base lies strictly between zero and one. The order is a positive natural number. The row and column samples are independent strictly increasing lists of positive real points.",
+      "reviewer": "site-review-Gce4vToHbSLvreVYJ590LZpWEtB5xKKhn7S5-oLDQRk",
+      "scope": "The audit covers the full continuous-kernel conjecture and its product definition. The adjacent reciprocal kernels and the mixed-domain kernel in Appendix A have distinct statements.",
+      "source_statement": "Section Three, Example Seven of the second arXiv version poses the strict total positivity of the continuous q gamma sum kernel at every order. Definition Two dot One gives the determinant criterion."
+    },
+    "dependencies": "The target uses Mathlib real powers, the natural-indexed product, monotonicity of finite lists and the ordinary determinant. The paper’s product definition and strict total positivity definition fix the interpretation.",
+    "domains": "The base is real in the open unit interval, both coordinate domains are the positive real half-axis, and each list uses the finite ordered type of its positive determinant order.",
+    "nonvacuity": "A base of one half and two lists of consecutive positive integers give admissible data for every positive order.",
+    "preparer": "site-publication-964a62f4a2b91c347c33cf3b0fa2a3e70bc258b8",
+    "reviewer": "site-review-Gce4vToHbSLvreVYJ590LZpWEtB5xKKhn7S5-oLDQRk",
+    "source_sha256": "c149b3cdda9278c925cc5b8f592c6560b0d0891369252280d8637a2227e80486",
+    "target_digest": "c79a52fab286b4f931c6e6ece91daa7a4db504f1f2955a550aa1398224275283"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova",
+      "Yi Zhang"
+    ],
+    "locator": "Section Three, printed page seven, Example Seven, the paragraph stating the continuous kernel conjecture.",
+    "path": "README.md",
+    "prior_credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang posed the continuous kernel conjecture in Example Seven. They point to a representation in Quantum Calculus by Victor Kac and Pokman Cheung as a possible proof route.",
+    "revision": "964a62f4a2b91c347c33cf3b0fa2a3e70bc258b8",
+    "sha256": "c149b3cdda9278c925cc5b8f592c6560b0d0891369252280d8637a2227e80486"
+  },
+  "source_digest": "c149b3cdda9278c925cc5b8f592c6560b0d0891369252280d8637a2227e80486",
+  "sources": {
+    "README.md": {
+      "sha256": "c149b3cdda9278c925cc5b8f592c6560b0d0891369252280d8637a2227e80486"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℝ), 0 < q → q < 1 →\n    let qPochhammerInfinity (a : ℝ) : ℝ :=\n      tprod (fun k : ℕ => 1 - a * q ^ k)\n    let qGamma (z : ℝ) : ℝ :=\n      Real.rpow (1 - q) (1 - z) *\n        (qPochhammerInfinity q / qPochhammerInfinity (Real.rpow q z))\n    ∀ (m : ℕ), 0 < m →\n      ∀ (x y : Fin m → ℝ),\n        (∀ i, 0 < x i) → (∀ j, 0 < y j) →\n        StrictMono x → StrictMono y →\n        0 < Matrix.det (Matrix.of (fun i j => qGamma (x i + y j)))\n",
+    "state": "preparing",
+    "target_digest": "c79a52fab286b4f931c6e6ece91daa7a4db504f1f2955a550aa1398224275283"
+  },
+  "target_id": "proposition"
+}
