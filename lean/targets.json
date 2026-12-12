@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023532-88B9-StrictTotalPositivityOfTheQGammaKernel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $q$ with $0<q<1$, is the kernel $K_q(x,y)=\\Gamma_q(x+y)$ on $(0,\\infty)\\times(0,\\infty)$ strictly totally positive of every order?\n\nIn other words, for every integer $m\\ge 1$ and every two strictly increasing lists of positive real numbers $0<x_1<\\cdots<x_m$ and $0<y_1<\\cdots<y_m$, does\n$$\n\\det\\bigl[\\Gamma_q(x_i+y_j)\\bigr]_{i,j=1}^m>0\n$$\nhold?",
+          "title": "Strict Total Positivity of the q-Gamma Hankel Kernel",
+          "value": "The question concerns the signs of all determinants formed from ordered samples of the q-gamma Hankel kernel, for every allowed real base."
+        },
+        "zh": {
+          "statement": "对每个满足 $0<q<1$ 的实数 $q$，定义在 $(0,\\infty)\\times(0,\\infty)$ 上的核 $K_q(x,y)=\\Gamma_q(x+y)$ 是否对任意阶都严格全正？\n\n也就是说，对每个整数 $m\\ge 1$ 以及任意两列严格递增的正实数 $0<x_1<\\cdots<x_m$ 和 $0<y_1<\\cdots<y_m$，是否都有\n$$\n\\det\\bigl[\\Gamma_q(x_i+y_j)\\bigr]_{i,j=1}^m>0\n$$\n？",
+          "title": "q 伽马汉克尔核的严格全正性",
+          "value": "本题考察 q 伽马汉克尔核的各阶行列式在按递增顺序取样时的符号，涵盖允许范围内的每一个实参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Anna Vishnyakova",
+          "Yi Zhang"
+        ],
+        "locator": "Section Three, printed page seven, Example Seven, the paragraph stating the continuous kernel conjecture.",
+        "path": "README.md",
+        "prior_credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang posed the continuous kernel conjecture in Example Seven. They point to a representation in Quantum Calculus by Victor Kac and Pokman Cheung as a possible proof route.",
+        "revision": "964a62f4a2b91c347c33cf3b0fa2a3e70bc258b8",
+        "sha256": "c149b3cdda9278c925cc5b8f592c6560b0d0891369252280d8637a2227e80486"
+      },
+      "state": "preparing",
+      "target_digest": "c79a52fab286b4f931c6e6ece91daa7a4db504f1f2955a550aa1398224275283"
+    }
+  }
 }
